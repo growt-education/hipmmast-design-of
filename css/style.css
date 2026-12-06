@@ -1,0 +1,319 @@
+/* =========================================================
+   TOKEN WARNA & FONT DESAIN
+   Semua nilai dari desain ada di sini supaya gampang disetel.
+   ========================================================= */
+:root {
+  --navy:       #0a2b48;   /* kotak nama, segitiga, teks gelap */
+  --navy-teks:  #12304d;   /* teks organisasi */
+  --teal-judul: #0e3b57;   /* "ATAS SELESAINYA UJIAN SKRIPSI" */
+  --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --sans:  "Arimo", "Liberation Sans", Arial, sans-serif;
+
+  --s: 1;                  /* skala pratinjau, diisi oleh app.js */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: #e9ecf0;
+  color: #1b2430;
+}
+
+/* =========================================================
+   CANVAS DESAIN — ukuran asli 560 x 700 px (rasio 4:5)
+   Semua elemen di dalamnya memakai posisi absolute supaya
+   letaknya persis sama di semua layar dan hasil ekspor.
+   ========================================================= */
+.stage {
+  width:  calc(560px * var(--s));
+  height: calc(700px * var(--s));
+  flex: none;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .18);
+}
+
+.canvas {
+  position: relative;
+  width: 560px;
+  height: 700px;
+  overflow: hidden;
+  background: #fff;
+  transform: scale(var(--s));
+  transform-origin: 0 0;
+  font-family: var(--serif);
+}
+
+.canvas img { display: block; }
+
+/* --- background --- */
+.layer   { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bg      { object-fit: cover; object-position: 42% 0%; z-index: 1; }
+.overlay {
+  z-index: 2;
+  /* atas putih pudar -> tengah gedung terlihat -> bawah biru baja */
+  background: linear-gradient(180deg,
+    rgba(255,255,255,.97) 0%,
+    rgba(246,250,253,.92) 13%,
+    rgba(160,198,226,.80) 28%,
+    rgba(112,152,190,.82) 46%,
+    rgba(76,122,165,.90) 66%,
+    rgba(66,112,152,.97) 82%,
+    rgba(70,118,160,.98) 100%);
+}
+
+/* --- ornamen --- */
+.ornamen-kiri  { position: absolute; z-index: 3; left: 0;  top: 0;  width: 180px; height: auto; }
+.ornamen-titik { position: absolute; z-index: 3; right: 30px; top: 14px; width: 72px; height: auto; }
+
+/* --- logo --- */
+.logo {
+  position: absolute; z-index: 4;
+  left: 50%; top: 20px;
+  width: 86px; height: 86px;
+  transform: translateX(-50%);
+  object-fit: cover;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* --- judul --- */
+.judul-box {
+  position: absolute; z-index: 4;
+  left: 50%; top: 127px;
+  width: 250px; height: 33px;
+  transform: translateX(-50%);
+  /* warna diambil dari desain asli: tepi gelap -> tengah biru terang -> tepi gelap */
+  background: linear-gradient(90deg,
+    #092833 0%, #0f3d55 20%, #165a84 38%, #1a699c 52%,
+    #134d6e 74%, #0b2e40 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.judul-2 .w1 { color: #0d3253; }
+.judul-2 .w2 { color: #1a5a86; }
+.judul-2 .w3 { color: #123f60; }
+
+.judul-box span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+
+.judul-2 {
+  position: absolute; z-index: 4;
+  left: 0; right: 0; top: 171px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 23.8px;
+  line-height: 34px;
+  white-space: nowrap;
+}
+
+/* --- foto orang ---
+   layer ini selebar canvas; gambar "berdiri" di dasar layer
+   (y = 500), lalu digeser/diskalakan lewat transform dari JS. */
+.foto-layer {
+  position: absolute; z-index: 3;
+  left: 0; top: 215px;
+  width: 560px; height: 285px;
+  pointer-events: none;           /* klik tembus, kecuali ke gambarnya */
+}
+.foto-layer img {
+  position: absolute;
+  left: 50%; bottom: 0;
+  height: 285px; width: auto;
+  max-width: none;
+  transform-origin: 50% 100%;     /* skala dari dasar tengah foto */
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.foto-layer img:active { cursor: grabbing; }
+.canvas.editing .foto-layer img:hover { outline: 1.5px dashed rgba(255,255,255,.9); }
+
+/* --- nama & jabatan --- */
+.nama-box {
+  position: absolute; z-index: 5;
+  left: 50%; top: 466px;
+  width: 375px; height: 51px;
+  transform: translateX(-50%);
+  background: var(--navy);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 16px;
+}
+.nama-box span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 28px;
+  white-space: nowrap;
+}
+
+.jabatan {
+  position: absolute; z-index: 5;
+  left: 20px; right: 20px; top: 526px;
+  text-align: center;
+  color: #fff;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+/* --- teks organisasi & motto --- */
+.org {
+  position: absolute; z-index: 5;
+  left: 0; right: 0; top: 563px;
+  margin: 0;
+  text-align: center;
+  color: var(--navy-teks);
+  font-size: 13px;
+  line-height: 18.5px;
+}
+.motto {
+  position: absolute; z-index: 5;
+  left: 0; right: 0; top: 633px;
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+/* --- panah titik-titik di atas motto --- */
+.panah {
+  position: absolute; z-index: 5;
+  left: 50%; top: 626px;
+  width: 206px; height: 8px;
+  transform: translateX(-50%);
+}
+
+/* --- footer --- */
+.footer {
+  position: absolute; z-index: 6;
+  left: 0; right: 0; bottom: 0;
+  height: 32px;
+  background: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: #111;
+}
+.f-kiri, .f-kanan {
+  position: absolute; top: 0; height: 100%;
+  display: flex; align-items: center; gap: 2px;
+}
+.f-kiri  { left: 23px; }
+.f-kanan { left: 289px; gap: 5px; }
+.f-kiri span { margin-left: 1px; }
+.ic { width: 16px; height: 16px; flex: none; }
+.ic-ig { width: 15px; height: 15px; }
+
+/* =========================================================
+   UI EDITOR (di luar desain)
+   ========================================================= */
+.app {
+  min-height: 100vh;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+}
+
+.panel {
+  width: 300px;
+  flex: none;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.panel h1 { margin: 0; font-size: 18px; font-weight: 700; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font-size: 13px; color: #55606e; }
+
+input[type="text"] {
+  font: inherit; font-size: 15px;
+  padding: 9px 11px;
+  border: 1px solid #c9d0d9; border-radius: 6px;
+}
+input[type="text"]:focus-visible,
+.btn:focus-visible,
+input[type="range"]:focus-visible { outline: 2px solid #2b6cb0; outline-offset: 2px; }
+
+input[type="range"] { width: 100%; }
+
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+
+.btn {
+  font: inherit; font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: #123a5f; }
+.btn-ghost { background: #fff; border-color: #c9d0d9; color: #1b2430; }
+.btn-ghost:hover { background: #f3f5f8; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.status { margin: 0; font-size: 13px; color: #55606e; min-height: 1.2em; }
+.status.error { color: #b3261e; }
+.hint { margin: 0; font-size: 12.5px; color: #6b7684; line-height: 1.45; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+
+.preview { display: flex; justify-content: center; }
+
+@media (max-width: 900px) {
+  .app { flex-direction: column; align-items: center; }
+  .panel { width: 100%; max-width: 560px; }
+}
+
+select {
+  font: inherit; font-size: 14px;
+  padding: 9px 11px;
+  border: 1px solid #c9d0d9; border-radius: 6px;
+  background: #fff;
+}
+select:focus-visible { outline: 2px solid #2b6cb0; outline-offset: 2px; }
+
+/* ---------- dialog pangkas ---------- */
+.dlg {
+  width: min(92vw, 760px);
+  padding: 0;
+  border: 0; border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.dlg::backdrop { background: rgba(10, 20, 32, .6); }
+.dlg-area { max-height: 62vh; background: #111; }
+.dlg-area img { display: block; max-width: 100%; }   /* syarat Cropper.js */
+.dlg-bar {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; justify-content: space-between;
+  padding: 12px 14px;
+}
+.aspek { display: flex; gap: 6px; }
+.chip {
+  font: inherit; font-size: 13px;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid #c9d0d9; background: #fff; cursor: pointer;
+}
+.chip.aktif { background: var(--navy); border-color: var(--navy); color: #fff; }
+.dlg-aksi { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.dlg-alat {
+  display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  padding: 12px 14px;
+}
+.mini { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #55606e; }
+.mini input[type="range"] { width: 120px; }
+#edit-area { overflow: auto; text-align: center; background: #2a2f36; }
+#edit-canvas { display: inline-block; vertical-align: top; touch-action: none; cursor: crosshair; max-width: none; }
+.dlg-petunjuk { margin: 0; padding: 8px 14px 0; font-size: 12.5px; color: #55606e; }

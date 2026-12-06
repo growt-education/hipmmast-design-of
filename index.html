@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor Desain Ucapan HIPMMAST</title>
+
+  <!-- Font disimpan lokal di assets/fonts (lihat css/fonts.css) -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/vendor/cropper.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="app">
+
+  <!-- ============ PANEL KONTROL ============ -->
+  <aside class="panel">
+    <h1>Desain Ucapan</h1>
+
+    <label class="field">
+      <span>Nama</span>
+      <input id="in-nama" type="text" placeholder="nama" autocomplete="off">
+    </label>
+
+    <label class="field">
+      <span>Jabatan</span>
+      <input id="in-jabatan" type="text" placeholder="jabatan" autocomplete="off">
+    </label>
+
+    <div class="field">
+      <span>Foto orang</span>
+      <label class="btn btn-ghost" for="in-foto">Pilih foto…</label>
+      <input id="in-foto" type="file" accept="image/*" hidden>
+      <button id="btn-pangkas" class="btn btn-ghost" type="button" disabled>Pangkas foto</button>
+      <button id="btn-edit" class="btn btn-ghost" type="button" disabled>Rapikan manual</button>
+      <p id="status" class="status" role="status"></p>
+    </div>
+
+    <label class="field">
+      <span>Kualitas hapus background</span>
+      <select id="in-kualitas">
+        <option value="medium" selected>Terbaik (lebih lama)</option>
+        <option value="small">Cepat</option>
+      </select>
+    </label>
+
+    <label class="check">
+      <input id="chk-bg" type="checkbox" checked disabled>
+      Hapus background
+    </label>
+
+    <label class="field">
+      <span>Ukuran foto</span>
+      <input id="in-skala" type="range" min="0.3" max="2.5" step="0.01" value="1" disabled>
+    </label>
+
+    <p class="hint">Foto seluruh badan? Pangkas sebatas dada/pinggang agar orang tampil besar. Geser foto langsung di desain. Scroll mouse di atas foto untuk memperbesar/memperkecil.</p>
+
+    <div class="actions">
+      <button id="btn-reset" class="btn btn-ghost" type="button" disabled>Reset posisi foto</button>
+      <button id="btn-unduh" class="btn btn-primary" type="button">Unduh PNG</button>
+    </div>
+  </aside>
+
+  <!-- ============ PRATINJAU DESAIN ============ -->
+  <section class="preview" id="preview">
+    <!-- stage: pembungkus berukuran sesudah di-scale agar muat di layar -->
+    <div class="stage" id="stage">
+
+      <!-- canvas: ukuran asli desain 560 x 700 px (rasio 4:5) -->
+      <div class="canvas editing" id="canvas">
+
+        <!-- 1. background foto gedung + lapisan gradasi -->
+        <img class="layer bg" src="assets/gedung.png" alt="">
+        <div class="layer overlay"></div>
+
+        <!-- 2. ornamen -->
+        <img class="ornamen-kiri" src="assets/ornamen-kiri.png" alt="">
+        <img class="ornamen-titik" src="assets/ornamen-titik.png" alt="">
+
+        <!-- 3. logo -->
+        <img class="logo" src="assets/logo.png" alt="Logo HIPMMAST">
+
+        <!-- 4. judul -->
+        <div class="judul-box"><span>SELAMAT &amp; SUKSES</span></div>
+        <div class="judul-2"><span class="w1">ATAS</span> <span class="w2">SELESAINYA</span> <span class="w3">UJIAN SKRIPSI</span></div>
+
+        <!-- 5. foto orang (di bawah kotak nama, di atas background) -->
+        <div class="foto-layer" id="foto-layer">
+          <img id="foto" alt="" hidden draggable="false">
+        </div>
+
+        <!-- 6. nama & jabatan -->
+        <div class="nama-box"><span id="out-nama">nama</span></div>
+        <div class="jabatan" id="out-jabatan">jabatan</div>
+
+        <!-- 7. teks organisasi -->
+        <p class="org">
+          Himpunan Pelajar Mahasiswa Maluku - Sulawesi Tenggara<br>
+          (HIPMMAST) Cabang Universitas Pattimura Ambon<br>
+          periode 2023-2025
+        </p>
+        <!-- garis titik-titik dengan panah dua arah di atas motto -->
+        <svg class="panah" viewBox="0 0 206 8" aria-hidden="true"><polygon points="0,4 7,0.5 7,7.5" fill="#fff"/><polygon points="206,4 199,0.5 199,7.5" fill="#fff"/><line x1="10" y1="4" x2="196" y2="4" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.2 2.4" stroke-linecap="round"/></svg>
+        <p class="motto">“BOLIMO KARO SUMANAMO LIPU”</p>
+
+        <!-- 8. footer -->
+        <footer class="footer">
+          <div class="f-kiri">
+            <!-- Instagram -->
+            <svg viewBox="0 0 24 24" class="ic ic-ig"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#e4262f" stroke-width="2.4"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="#e4262f" stroke-width="2.4"/><circle cx="17.6" cy="6.4" r="1.4" fill="#e4262f"/></svg>
+            <!-- TikTok -->
+            <svg viewBox="0 0 24 24" class="ic ic-bulat"><circle cx="12" cy="12" r="12" fill="#111"/><path d="M13 5.5v8.2a2.4 2.4 0 1 1-2.4-2.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M13 5.5c.3 1.9 1.6 3.2 3.6 3.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            <!-- Facebook -->
+            <svg viewBox="0 0 24 24" class="ic ic-bulat"><circle cx="12" cy="12" r="12" fill="#1877f2"/><path d="M13.4 19v-6h2l.4-2.4h-2.4V9.2c0-.7.3-1.2 1.3-1.2h1.2V6c-.3 0-1-.1-1.8-.1-1.9 0-3.1 1.1-3.1 3.1v1.6H8.9V13H11v6z" fill="#fff"/></svg>
+            <span>hipmmast_cab_unpatti_ambon</span>
+          </div>
+          <div class="f-kanan">
+            <!-- Email -->
+            <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="5.5" width="18" height="13" rx="1.5" fill="none" stroke="#111" stroke-width="2"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="#111" stroke-width="2"/></svg>
+            <span>hipmmastcabunpattiambon@gmail.com</span>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DIALOG PANGKAS ============ -->
+<dialog id="dlg-crop" class="dlg">
+  <div class="dlg-area"><img id="crop-img" alt="Foto yang akan dipangkas"></div>
+  <div class="dlg-bar">
+    <div class="aspek" role="group" aria-label="Rasio pangkas">
+      <button type="button" class="chip aktif" data-aspek="NaN">Bebas</button>
+      <button type="button" class="chip" data-aspek="1">1:1</button>
+      <button type="button" class="chip" data-aspek="0.8">4:5</button>
+      <button type="button" class="chip" data-aspek="0.75">3:4</button>
+    </div>
+    <div class="dlg-aksi">
+      <button id="crop-batal" type="button" class="btn btn-ghost">Batal</button>
+      <button id="crop-lewati" type="button" class="btn btn-ghost">Tanpa pangkas</button>
+      <button id="crop-ok" type="button" class="btn btn-primary">Pangkas &amp; hapus background</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ DIALOG RAPIKAN MANUAL ============ -->
+<dialog id="dlg-edit" class="dlg">
+  <div class="dlg-alat">
+    <div class="aspek" role="group" aria-label="Alat kuas">
+      <button type="button" class="chip aktif" data-mode="hapus">Hapus</button>
+      <button type="button" class="chip" data-mode="pulihkan">Pulihkan</button>
+    </div>
+    <label class="mini">Kuas <input id="edit-ukuran" type="range" min="8" max="140" value="40"></label>
+    <label class="mini">Zoom <input id="edit-zoom" type="range" min="1" max="4" step="0.1" value="1"></label>
+  </div>
+  <div class="dlg-area" id="edit-area"><canvas id="edit-canvas"></canvas></div>
+  <p class="dlg-petunjuk"><b>Pulihkan</b>: lukis bagian tubuh yang ikut terhapus (tampak pudar). <b>Hapus</b>: lukis sisa latar belakang.</p>
+  <div class="dlg-bar">
+    <div class="dlg-aksi">
+      <button id="edit-undo" type="button" class="btn btn-ghost">Urungkan</button>
+      <button id="edit-reset" type="button" class="btn btn-ghost">Kembali ke hasil otomatis</button>
+    </div>
+    <div class="dlg-aksi">
+      <button id="edit-batal" type="button" class="btn btn-ghost">Batal</button>
+      <button id="edit-selesai" type="button" class="btn btn-primary">Selesai</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Library disimpan lokal di js/vendor agar tidak bergantung pada CDN -->
+<script src="js/vendor/html2canvas.min.js"></script>
+<script src="js/vendor/cropper.min.js"></script>
+<!-- type="module": agar app.js boleh memakai import() dinamis untuk model hapus background -->
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

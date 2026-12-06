@@ -1,0 +1,10 @@
+/* Font disimpan lokal (assets/fonts) supaya tampilan dan lebar teks
+   selalu sama, tidak bergantung pada koneksi ke Google Fonts. */
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("../assets/fonts/libre-baskerville-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-style: normal; font-weight: 700; font-display: block;
+  src: url("../assets/fonts/libre-baskerville-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Libre Baskerville"; font-style: italic; font-weight: 400; font-display: block;
+  src: url("../assets/fonts/libre-baskerville-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Arimo"; font-style: normal; font-weight: 400; font-display: block;
+  src: url("../assets/fonts/arimo-latin-400-normal.woff2") format("woff2"); }
